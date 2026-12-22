@@ -43,11 +43,11 @@ def test_retry_on_500_then_success():
 def test_no_retry_when_budget_exhausted():
     import httpx
 
-    # Clock: deadline set at t=0 (budget 300); after first attempt t=250 → 50s left < 60s floor.
+    # Clock: deadline set at t=0 (budget 600); after first attempt t=500 → 100s left < 120s floor.
     with (
         patch("k8s_upgrader.llm.get_settings", return_value=("k", "http://x", "m")),
         patch("k8s_upgrader.llm._http_post", side_effect=httpx.TimeoutException("slow")) as m,
-        patch("k8s_upgrader.llm.time.monotonic", side_effect=[0.0, 0.0, 250.0]),
+        patch("k8s_upgrader.llm.time.monotonic", side_effect=[0.0, 0.0, 500.0]),
         pytest.raises(LLMError, match="timed out"),
     ):
         call_llm([{"role": "user", "content": "hi"}])

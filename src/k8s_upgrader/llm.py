@@ -9,9 +9,9 @@ from pathlib import Path
 
 import httpx
 
-TOTAL_BUDGET_S = 300.0
-ATTEMPT_TIMEOUT_S = 240.0
-MIN_RETRY_REMAINING_S = 60.0
+TOTAL_BUDGET_S = 600.0
+ATTEMPT_TIMEOUT_S = 480.0
+MIN_RETRY_REMAINING_S = 120.0
 
 
 class LLMError(Exception):
@@ -52,8 +52,8 @@ def _http_post(url: str, *, json: dict, timeout: float, headers: dict) -> httpx.
 
 
 def call_llm(messages: list[dict], *, deadline: float | None = None) -> str:
-    """POST messages; return assistant text. Total wall-clock budget 300s,
-    one retry only if >=60s remain after the first failure."""
+    """POST messages; return assistant text. Total wall-clock budget 600s,
+    one retry only if >=120s remain after the first failure."""
     api_key, base_url, model = get_settings()
     if deadline is None:
         deadline = time.monotonic() + TOTAL_BUDGET_S

@@ -1,0 +1,143 @@
+# Kubernetes deprecated/removed API table.
+# Transcribed from the official deprecation guide:
+# https://kubernetes.io/docs/reference/using-api/deprecation-guide/
+# Coverage: removals documented through Kubernetes 1.32.
+# Entries outside this range are unknown — confidence must drop.
+
+- api: policy/v1beta1
+  kinds: [PodSecurityPolicy, PodDisruptionBudget]
+  deprecated_in: "1.21"
+  removed_in: "1.25"
+  migration: Use policy/v1 for PodDisruptionBudget. PodSecurityPolicy was removed with no direct replacement — migrate to Pod Security Admission.
+
+- api: batch/v1beta1
+  kinds: [CronJob]
+  deprecated_in: "1.21"
+  removed_in: "1.25"
+  migration: Use batch/v1 CronJob.
+
+- api: extensions/v1beta1
+  kinds: [Deployment, DaemonSet, ReplicaSet, NetworkPolicy, Ingress, IngressClass, PodSecurityPolicy]
+  deprecated_in: "1.16"
+  removed_in: "1.25"
+  migration: Use apps/v1 for workload controllers, networking.k8s.io/v1 for NetworkPolicy/Ingress/IngressClass.
+
+- api: networking.k8s.io/v1beta1
+  kinds: [Ingress, IngressClass]
+  deprecated_in: "1.19"
+  removed_in: "1.22"
+  migration: Use networking.k8s.io/v1.
+
+- api: admissionregistration.k8s.io/v1beta1
+  kinds: [MutatingWebhookConfiguration, ValidatingWebhookConfiguration]
+  deprecated_in: "1.16"
+  removed_in: "1.22"
+  migration: Use admissionregistration.k8s.io/v1.
+
+- api: apiextensions.k8s.io/v1beta1
+  kinds: [CustomResourceDefinition]
+  deprecated_in: "1.16"
+  removed_in: "1.22"
+  migration: Use apiextensions.k8s.io/v1.
+
+- api: rbac.authorization.k8s.io/v1beta1
+  kinds: [Role, RoleBinding, ClusterRole, ClusterRoleBinding]
+  deprecated_in: "1.17"
+  removed_in: "1.22"
+  migration: Use rbac.authorization.k8s.io/v1.
+
+- api: authentication.k8s.io/v1beta1
+  kinds: [TokenReview]
+  deprecated_in: "1.19"
+  removed_in: "1.22"
+  migration: Use authentication.k8s.io/v1.
+
+- api: authorization.k8s.io/v1beta1
+  kinds: [SubjectAccessReview, SelfSubjectAccessReview, SelfSubjectRulesReview, LocalSubjectAccessReview]
+  deprecated_in: "1.19"
+  removed_in: "1.22"
+  migration: Use authorization.k8s.io/v1.
+
+- api: certificates.k8s.io/v1beta1
+  kinds: [CertificateSigningRequest]
+  deprecated_in: "1.19"
+  removed_in: "1.22"
+  migration: Use certificates.k8s.io/v1.
+
+- api: coordination.k8s.io/v1beta1
+  kinds: [Lease]
+  deprecated_in: "1.19"
+  removed_in: "1.22"
+  migration: Use coordination.k8s.io/v1.
+
+- api: scheduling.k8s.io/v1beta1
+  kinds: [PriorityClass]
+  deprecated_in: "1.14"
+  removed_in: "1.22"
+  migration: Use scheduling.k8s.io/v1.
+
+- api: storage.k8s.io/v1beta1
+  kinds: [StorageClass, CSIDriver, CSINode, CSIStorageCapacity, VolumeAttachment]
+  deprecated_in: "1.19"
+  removed_in: "1.22"
+  migration: "Use storage.k8s.io/v1. CSIStorageCapacity v1beta1 remained longer — verify per-kind before relying on this row."
+
+- api: flowcontrol.apiserver.k8s.io/v1beta1
+  kinds: [FlowSchema, PriorityLevelConfiguration]
+  deprecated_in: "1.23"
+  removed_in: "1.26"
+  migration: Use flowcontrol.apiserver.k8s.io/v1.
+
+- api: autoscaling/v2beta2
+  kinds: [HorizontalPodAutoscaler]
+  deprecated_in: "1.23"
+  removed_in: "1.26"
+  migration: Use autoscaling/v2.
+
+- api: discovery.k8s.io/v1beta1
+  kinds: [EndpointSlice]
+  deprecated_in: "1.21"
+  removed_in: "1.25"
+  migration: Use discovery.k8s.io/v1.
+
+- api: events.k8s.io/v1beta1
+  kinds: [Event]
+  deprecated_in: "1.19"
+  removed_in: "1.25"
+  migration: Use events.k8s.io/v1.
+
+- api: autoscaling/v2beta1
+  kinds: [HorizontalPodAutoscaler]
+  deprecated_in: "1.22"
+  removed_in: "1.25"
+  migration: Use autoscaling/v2.
+
+- api: node.k8s.io/v1beta1
+  kinds: [RuntimeClass]
+  deprecated_in: "1.22"
+  removed_in: "1.25"
+  migration: Use node.k8s.io/v1.
+
+- api: policy/v1beta1
+  kinds: [PodDisruptionBudget]
+  deprecated_in: "1.21"
+  removed_in: "1.25"
+  migration: Use policy/v1.
+
+- api: storage.k8s.io/v1beta1
+  kinds: [CSIStorageCapacity]
+  deprecated_in: "1.24"
+  removed_in: "1.27"
+  migration: Use storage.k8s.io/v1.
+
+- api: flowcontrol.apiserver.k8s.io/v1beta2
+  kinds: [FlowSchema, PriorityLevelConfiguration]
+  deprecated_in: "1.26"
+  removed_in: "1.29"
+  migration: Use flowcontrol.apiserver.k8s.io/v1.
+
+- api: flowcontrol.apiserver.k8s.io/v1beta3
+  kinds: [FlowSchema, PriorityLevelConfiguration]
+  deprecated_in: "1.29"
+  removed_in: "1.32"
+  migration: Use flowcontrol.apiserver.k8s.io/v1.
